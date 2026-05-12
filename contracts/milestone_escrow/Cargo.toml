@@ -1,0 +1,18 @@
+[package]
+name = "milestone_escrow"
+version = "0.1.0"
+authors = ["gandio12138 <xufongnian@gmail.com>"]
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ink = { version = "5.1.1", default-features = false }
+
+[lib]
+name = "milestone_escrow"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["std"]
+std = ["ink/std"]
+ink-as-dependency = []
