@@ -84,10 +84,9 @@ On-screen evidence:
   address, extrinsic hash, and block hash automatically.
 - The local node is `substrate-contracts-node 0.42.0` and supports ink! 5.
 - The local chain reports `Contracts.PalletVersion = 16`.
-- The demo uses a local node because the hackathon has not confirmed an
-  official contract deployment endpoint, and the community Railway node
-  suggested in Discord exposes an older Contracts interface that was not usable
-  for this ink! 5 artifact.
+- The demo uses a local node because Portaldot hackathon support confirmed
+  localhost is the official Season 1 setup and local transaction hashes count
+  as native deployment evidence.
 - Alice is the local payer and is pre-funded.
 - The deploy step prints the deployment extrinsic, block hash, and contract address.
 - Local calls use native chain balance for gas and the constructor locks `1 POT` in escrow.
@@ -124,7 +123,7 @@ On-screen evidence:
 
 - The repository includes setup instructions, contract source, SDK scripts, and demo flow.
 - The submitted demo uses a local contracts node because it is deployable, runnable, and reproducible.
-- Remote Portaldot deployment evidence is still documented separately because no official hackathon deployment endpoint has been confirmed and the provided/community node path was not usable for this ink! 5 deployment.
+- The README includes the local transaction hash as Season 1 native deployment evidence.
 - The core contract is open source and ready for reviewers to inspect.
 
 ## Recording Steps

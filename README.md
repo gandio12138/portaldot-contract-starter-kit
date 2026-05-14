@@ -104,14 +104,11 @@ contracts/milestone_escrow/target/ink/milestone_escrow.contract
 For the demo, run a local contracts node that supports ink! 5 contracts. The
 tested node is `substrate-contracts-node 0.42.0`.
 
-The local node is used intentionally for the submitted demo. At the time this
-project was prepared, the hackathon did not have a confirmed official testnet
-or public deployment endpoint with a working ink! 5 Contracts runtime. The
-community Railway `--dev` endpoint mentioned in Discord was useful for
-connectivity and balance checks, but its metadata exposed the older Contracts
-interface and was not usable for deploying this ink! 5 artifact. A local
-contracts node is therefore the most honest reproducible path: reviewers can
-start the same runtime, deploy the contract, and verify the escrow state.
+The local node is used intentionally for the submitted demo. Portaldot
+hackathon support confirmed that Season 1 runs on localhost as the official
+setup: a local Portaldot dev node runs the real Portaldot runtime and uses POT
+for on-chain fees. No public deployment endpoint exists yet, so localhost is
+not a workaround; it is the intended native deployment environment for Season 1.
 
 Download the macOS binary:
 
@@ -173,6 +170,27 @@ extrinsic hash, and block hash, and also saves the latest evidence under
 
 The submitted demo video can be silent. The script output is structured so the
 recording can show the full run without voice-over or background audio.
+
+### Native Deployment Evidence
+
+Portaldot hackathon support confirmed that a transaction hash from the local
+node counts as native deployment evidence for Season 1.
+
+Latest recorded local deployment evidence:
+
+```text
+Local demo run: 20260513-160925
+Endpoint: ws://127.0.0.1:9944
+Node: Substrate Contracts Node 0.42.0-f209befc88c
+Contracts pallet version: 16
+Contract address: 5Cmpc4fNTRBTjUxihioNL4w5ZJMGsQ9wLVvEuGhFa5ifG52g
+Transaction hash: 0x618123bfed63cbd14fe5c13b2dcb789a149d3d4268be8304e78c2074148db01a
+Block hash: 0x71c340bbce34a96310b77b106a22512beffd1325a31258c81fae176235b54d86
+```
+
+The local node runs with `--tmp`, so the contract address, transaction hash,
+and block hash are per-run evidence. If the demo is re-recorded, use the values
+printed by `make demo-local-with-node` and saved to `.demo/latest-evidence.txt`.
 
 Manual equivalent:
 
@@ -239,10 +257,8 @@ PORTALDOT_SEED_URI="<your seed URI>" \
 ```
 
 The signer must hold enough POT for the existential deposit, the planned escrow
-deposit, contract storage deposit, and gas fees. For this submission path, the
-demo evidence comes from the reproducible local contracts node. Remote Portaldot
-deployment evidence can be added if the hackathon team explicitly requires a
-specific public endpoint.
+deposit, contract storage deposit, and gas fees. For Season 1, the native
+deployment evidence comes from the reproducible local contracts node.
 
 Deploy the contract:
 
@@ -261,25 +277,10 @@ The current repo builds an ink! 5 contract with cargo-contract 5.x. It has been
 tested successfully on local `substrate-contracts-node 0.42.0`, whose
 `Contracts.PalletVersion` is `16`.
 
-Portaldot public endpoint documentation and reachable runtime metadata still
-need official confirmation before treating a remote deployment as final
-hackathon evidence:
-
-- Official Chain Info lists `wss://mainnet.portaldot.io`, SS58 `42`, token
-  `POT`, and decimals `14`.
-- No official hackathon testnet/faucet/deployment endpoint has been confirmed
-  for contract deployment evidence.
-- Official Python SDK docs show the older deploy shape with `endowment` and a
-  single integer `gas_limit`.
-- Official Module Interface docs show newer Contracts parameters with `value`,
-  `WeightV2`, and `storage_deposit_limit`.
-- Discord hackathon support has suggested a community Railway `--dev` endpoint,
-  but that node reports the older deploy interface and was not usable for
-  deploying the current ink! 5 artifact, so it is not used as this repo's final
-  demo path.
-
-See `docs/PORTALDOT_DEPLOYMENT_NOTES.md` for the compatibility notes and the
-official question draft.
+Portaldot hackathon support confirmed that localhost is the intended deployment
+environment for Season 1. The local dev node is treated as native Portaldot
+deployment evidence because it runs the real Portaldot runtime and pays fees in
+POT. See `docs/PORTALDOT_DEPLOYMENT_NOTES.md` for the full deployment note.
 
 Read escrow state:
 
